@@ -9,6 +9,7 @@ const eventSchema = new mongoose.Schema({
   owner: { type: mongoose.Schema.Types.ObjectId, ref: 'Owner' },
   date: { type: String, required: true },
   notes: { type: String },
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, // ✅ added
 }, { timestamps: true });
 
 module.exports = mongoose.model('Event', eventSchema);
