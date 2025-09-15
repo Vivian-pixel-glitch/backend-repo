@@ -42,18 +42,22 @@ const router = express.Router();
 // Create event (authenticated)
 router.post('/', verifyToken, async (req, res) => {
   try {
-    // ✅ tie event to logged-in user
+    console.log("📥 Incoming event data:", req.body);
+    console.log("👤 User from token:", req.user);
+
     const newEvent = new Event({
       ...req.body,
-      user: req.user.id, // comes from verifyToken
+      user: req.user.id,
     });
 
     await newEvent.save();
-    res.status(201).json({ message: 'Event created successfully' });
+    res.status(201).json({ message: 'Event booked successfully' });
   } catch (err) {
-    res.status(500).json({ message: 'Event creation failed', error: err.message });
+    console.error("❌ Event booking error:", err);
+    res.status(500).json({ message: 'Event booking failed', error: err.message });
   }
 });
+
 
 // Get all events (public)
 router.get('/', async (req, res) => {
